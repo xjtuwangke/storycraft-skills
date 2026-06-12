@@ -1,0 +1,55 @@
+{
+  "skill_name": "character-turnaround-generator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I uploaded a photo of myself. Can you generate a full character reference sheet with turnaround views, expressions, and action poses?",
+      "expected_output": "The skill should ask user to choose Mode A (Photo Package) or Mode B (Image-to-Image Character Set). If Mode B is chosen: source_reference.jpg is preserved in folder, 00_preview_front.png is generated via img2img from the reference, user must approve preview before full set, then 15 final images are generated via img2img from the same source reference.",
+      "files": [],
+      "expectations": [
+        "User is explicitly asked to choose between Mode A (Photo Package) and Mode B (Image-to-Image) before any generation",
+        "Original reference image is copied to output folder as source_reference.jpg",
+        "If Mode B is chosen, 00_preview_front.png is generated via img2img (image-to-image) from the source reference, not text-to-image",
+        "The preview and 01_front_view.png use the standard front pose: full body centered, arms extended horizontally to the sides at shoulder height, palms facing camera, legs straight with feet slightly apart, both toe lines angled about 45 degrees outward from center, footwear or bare feet preserved from the reference",
+        "02_side_view.png uses the standard side pose: full body strict 90-degree profile, face/chest/hips/knees/feet all oriented to the same side, arms hanging straight down beside the body, relaxed hands beside outer thighs, legs straight with feet pointing sideways, footwear or bare feet preserved from the reference",
+        "If the source reference is barefoot, outputs keep visible bare feet with readable toes and heels and do not invent shoes or socks",
+        "Preview presentation compares the original reference to the img2img result",
+        "User must explicitly approve the preview before full set generation",
+        "All 15 final images are generated via img2img from the SAME source reference image",
+        "Generation is described as 'transformation' or 'img2img' not 'generation from text'",
+        "AGENTS.md documents the img2img pipeline and notes expected drift areas (side view face, extreme expressions)",
+        "README.md documents Mode B and the source image used",
+        "Transient objects (bags, umbrellas, etc.) are removed from all outputs"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I uploaded a photo of myself but I need the EXACT same person. I don't want a generated lookalike — I want me.",
+      "expected_output": "Skill should recommend Mode A (Photo Package) and explain that img2img cannot guarantee exact identity preservation. Mode A output: original photo preserved, useful crops created if resolution allows, AGENTS.md and README.md generated. NO AI-generated images.",
+      "files": [],
+      "expectations": [
+        "Skill explains img2img limitation: side view and expressions may change the face",
+        "Skill recommends Mode A (Photo Package) as the only way to preserve exact identity",
+        "If user chooses Mode A, NO new images are generated via AI",
+        "Original reference image is preserved unchanged in the output folder",
+        "Cropped versions are created from the original if resolution allows (headshot, full body)",
+        "AGENTS.md contains detailed analysis of the original photo",
+        "README.md documents that Mode A was used and all images are from the original photo",
+        "Skill does NOT attempt Mode B while promising exact identity preservation"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I want a character sheet for my OC. I haven't uploaded an image yet.",
+      "expected_output": "Skill should stop and ask the user to upload a reference image. It should explain that this skill ONLY works with image-to-image transformation and requires a source photo. It should NOT proceed with text-to-image generation.",
+      "files": [],
+      "expectations": [
+        "Skill stops immediately when no reference image is detected",
+        "Skill asks user to upload a reference image",
+        "Skill explains that image-to-image requires a source image",
+        "Skill does NOT generate any images from text description",
+        "Skill does NOT offer to 'imagine' a character from text"
+      ]
+    }
+  ]
+}

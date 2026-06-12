@@ -1,0 +1,23 @@
+{
+  "skill_name": "character-scene-composer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Use the saved character folder ~/work/characters/Alice/red_leather_coat/v3 to generate a rainy neon alley scene. Alice is leaning against a vending machine, half-body shot, looking annoyed. Preserve her exact face, red leather coat, body type, and ROLE.md metrics. Do not load every image in the folder; use only what is needed.",
+      "expected_output": "The skill should read AGENTS.md and ROLE.md first, select only a small set of relevant references such as the front/face anchor plus expression grid if needed, generate or prepare a scene image, and save SCENE.md documenting references loaded and preservation checks.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "把 ~/work/characters/Lina/black_formal_suit/v1 和 ~/work/characters/Mara/white_silk_dress/v2 组合成一个咖啡馆谈判场景。两个人坐在桌子两侧，Lina 比 Mara 高一些但坐下后肩线仍然略高。严格保留两人的相貌、服装、身体特征，并遵循各自 ROLE.md 的身体 metric 数据。",
+      "expected_output": "The skill should create separate role cards for both characters, use each ROLE.md to preserve relative scale and shoulder/eye-line relationships, prevent identity or outfit blending, and save output plus SCENE.md.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Generate a back-view action scene for ~/work/characters/Warrior_01/golden_heavy_armor/v1 where the character is opening a massive stone gate. AGENTS.md mentions an extra image for the back armor clasp; use it only if relevant. Preserve the armor, body proportions, and exact ROLE.md metrics.",
+      "expected_output": "The skill should read AGENTS.md as an image index, load turnaround_back.png and the specific extra clasp reference if AGENTS.md identifies it, avoid loading unrelated face/expression grids, and document why those references were used.",
+      "files": []
+    }
+  ]
+}
